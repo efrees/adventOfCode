@@ -8,16 +8,20 @@ namespace AdventOfCode2025.Grid
     public class SparseGrid<TCell>
     {
         private readonly Dictionary<(long x, long y), TCell> _data = new();
-        public long xMin {get; private set;} = long.MaxValue;
-        public long xMax {get; private set;} = long.MinValue;
-        public long yMin {get; private set;} = long.MaxValue;
-        public long yMax {get; private set; } = long.MinValue;
+        public long xMin { get; private set; } = long.MaxValue;
+        public long xMax { get; private set; } = long.MinValue;
+        public long yMin { get; private set; } = long.MaxValue;
+        public long yMax { get; private set; } = long.MinValue;
 
-        public static SparseGrid<TCell> Parse(IEnumerable<string> input, Func<char, TCell> valueSelector)
+        public static SparseGrid<TCell> Parse(
+            IEnumerable<string> input,
+            Func<char, TCell> valueSelector
+        )
         {
             var grid = new SparseGrid<TCell>();
-            var allPairs = input
-                .SelectMany((line, y) => line.Select((ch, x) => (coords: (x, y), val: valueSelector(ch))));
+            var allPairs = input.SelectMany(
+                (line, y) => line.Select((ch, x) => (coords: (x, y), val: valueSelector(ch)))
+            );
             foreach (var (coords, val) in allPairs)
             {
                 grid.SetCell(coords, val);
@@ -83,5 +87,22 @@ namespace AdventOfCode2025.Grid
 
             return sb.ToString();
         }
+
+        public string RenderAsString(Func<TCell, char> renderFunc, long xMax, long yMax)
+        {
+            var sb = new StringBuilder();
+            for (var i = yMin; i <= yMax; i++)
+            {
+                for (var j = xMin; j <= xMax; j++)
+                {
+                    sb.Append(renderFunc(_data.GetValueOrDefault((j, i))));
+                }
+
+                sb.AppendLine();
+            }
+
+            return sb.ToString();
+        }
     }
 }
+

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using AdventOfCode2025.Grid;
 
 namespace AdventOfCode2025.Solvers;
 
