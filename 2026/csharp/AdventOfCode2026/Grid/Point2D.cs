@@ -78,5 +78,14 @@ namespace AdventOfCode2026.Grid
             return Math.Abs(X - other.X)
                    + Math.Abs(Y - other.Y);
         }
+
+        /// <summary>
+        /// Rotates in the +X to +Y direction. Here (where +Y points down the screen)
+        /// we'd usually visualize that as clockwise.
+        /// </summary>
+        public Point2D Rotate90AroundOrigin()
+        {
+            return new(-Y, X);
+        }
     }
 }
