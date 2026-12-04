@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace AdventOfCode2025.Grid
+namespace AdventOfCode2026.Grid
 {
     public class SparseGrid<TCell>
     {

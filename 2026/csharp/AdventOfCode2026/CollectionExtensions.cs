@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace AdventOfCode2025;
+namespace AdventOfCode2026;
 
 public static class CollectionExtensions
 {

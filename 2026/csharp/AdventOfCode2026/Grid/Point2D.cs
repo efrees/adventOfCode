@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace AdventOfCode2025.Grid
+namespace AdventOfCode2026.Grid
 {
     public record Point2D(long X, long Y)
     {

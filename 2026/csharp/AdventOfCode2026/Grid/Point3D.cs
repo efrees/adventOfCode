@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace AdventOfCode2025.Grid
+namespace AdventOfCode2026.Grid
 {
     public record Point3D(long X, long Y, long Z)
     {

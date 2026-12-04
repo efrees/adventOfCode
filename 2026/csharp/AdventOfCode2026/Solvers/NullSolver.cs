@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace AdventOfCode2025.Solvers;
+namespace AdventOfCode2026.Solvers;
 
 internal class NullSolver : ISolver
 {

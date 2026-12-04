@@ -1,4 +1,4 @@
-﻿namespace AdventOfCode2025.Solvers;
+﻿namespace AdventOfCode2026.Solvers;
 
 internal interface ISolver
 {

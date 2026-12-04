@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace AdventOfCode2025
+namespace AdventOfCode2026
 {
     public static class StringExtensions
     {

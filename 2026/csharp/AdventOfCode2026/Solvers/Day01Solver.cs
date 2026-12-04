@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace AdventOfCode2025.Solvers;
+namespace AdventOfCode2026.Solvers;
 
 internal class Day01Solver : ISolver
 {

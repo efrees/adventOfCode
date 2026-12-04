@@ -2,7 +2,7 @@
 using System.Diagnostics;
 using System.IO;
 
-namespace AdventOfCode2025;
+namespace AdventOfCode2026;
 
 public static class Input
 {

@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using AdventOfCode2025.Solvers;
+using AdventOfCode2026.Solvers;
 
-namespace AdventOfCode2025;
+namespace AdventOfCode2026;
 
 public static class Program
 {
