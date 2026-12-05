@@ -23,24 +23,42 @@ internal class Day05Solver : ISolver
     {
         var instructions = lines.First().Split(" ").Select(ParseInstruction).ToList();
 
-        var choices = instructions.Count;
-        var numberOfThreeButtonSequences = choices * choices * choices;
-        var achievedValues = new HashSet<int>();
-        foreach (var sequence in Enumerable.Range(0, numberOfThreeButtonSequences))
-        {
-            var screenValue = 0;
-            screenValue = instructions[sequence % choices].Apply(screenValue);
-            screenValue = instructions[(sequence / choices) % choices].Apply(screenValue);
-            screenValue = instructions[(sequence / choices / choices) % choices].Apply(screenValue);
+        // Sequences with fewer than three button presses are covered by ones that start
+        // with octal or backspace presses, which don't change the initial value. Every
+        // number reachable in fewer than three presses is also reachable in exactly three.
+        var achievedValues = ApplyInstructions(instructions, 0).ToHashSet();
+        achievedValues = achievedValues
+            .SelectMany(screenValue => ApplyInstructions(instructions, screenValue))
+            .ToHashSet();
+        achievedValues = achievedValues
+            .SelectMany(screenValue => ApplyInstructions(instructions, screenValue))
+            .ToHashSet();
 
-            achievedValues.Add(screenValue);
-        }
         return achievedValues.Sum();
     }
 
     private static long GetPart2Answer(List<string> lines)
     {
-        return 0;
+        var instructions = lines.First().Split(" ").Select(ParseInstruction).ToList();
+
+        var achievedValues = ApplyInstructions(instructions, 0).ToHashSet();
+        var numberAchieved = 0;
+        do
+        {
+            numberAchieved = achievedValues.Count;
+
+            var nextValues = achievedValues.SelectMany(screenValue => ApplyInstructions(instructions, screenValue)).ToHashSet();
+            achievedValues.UnionWith(nextValues);
+        } while(achievedValues.Count != numberAchieved);
+
+        return achievedValues.Sum();
+    }
+
+    private static IEnumerable<int> ApplyInstructions(List<MicrowaveInstruction> instructions, int screenValue)
+    {
+        return instructions
+            .Select(inst => inst.Apply(screenValue))
+            .Where(val => val < 10000);
     }
 
     private static MicrowaveInstruction ParseInstruction(string rawInstruction)
@@ -73,14 +91,6 @@ internal class Day05Solver : ISolver
         {
             return new AppendInstruction(int.Parse(rawInstruction[1..^1]));
         }
-        //    return rawInstruction switch
-        //{
-        //    ['[', '*', .. var digits, ']'] => new MultiplyInstruction(int.Parse(digits)),
-        //    ['[', '/', .. var digits, ']'] => new DivideInstruction(int.Parse(digits)),
-        //    ['[', 'o', .. ] => new OctalInstruction(),
-        //    ['[', 'b', ..] => new BackspaceInstruction(),
-        //    [.., '-', '>', ..] => 
-        //};
     }
 
     private abstract class MicrowaveInstruction
