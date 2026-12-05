@@ -11,7 +11,7 @@ As usual, I'll imagine myself coming back later to finish any I miss, so I'll tr
 
 |      |1|2|3|4|5|6|7|8|9|10|11|12|
 |------|-|-|-|-|-|-|-|-|-|--|--|--|
-|**C#**|🌟| | | | | | | | |  |  |  |
+|**C#**|🌟|🌟|🌟|🌟| | | | | |  |  |  |
 
 ⭐ - First star completed\
 🌟 - Both stars completed
