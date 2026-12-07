@@ -1,27 +1,32 @@
 Day 1
 Output (part 1): 208811148
 Output (part 2): 36672000
-Solved in 0.050723400s
+Solved in 0.053924800s
 
 Day 2
 Output (part 1): 3690
 Output (part 2): 6115
-Solved in 0.007524100s
+Solved in 0.009321300s
 
 Day 3
 Output (part 1): 390
 Output (part 2): 2408
-Solved in 0.099068500s
+Solved in 0.099568000s
 
 Day 4
 Output (part 1): 8126
 Output (part 2): 1746
-Solved in 0.042937900s
+Solved in 0.044380200s
 
 Day 5
 Output (part 1): 25445
 Output (part 2): 38265882
-Solved in 0.037725600s
+Solved in 0.040039100s
 
-Total time: 0.238852900s
+Day 6
+Output (part 1): 1538
+Output (part 2): 43,38
+Solved in 0.039259900s
+
+Total time: 0.287402600s
 
